@@ -49,3 +49,24 @@ variable "tags" {
   description = "Standard tags to apply to all resources."
   default     = {}
 }
+
+variable "windows_update_fqdns" {
+  type        = list(string)
+  description = "Destination FQDNs of the allow-windows-updates application rule (HTTP/HTTPS from the spoke subnets). The default is unchanged from 0.2.x and includes *.microsoft.com, which covers far more than Windows Update. Set a narrower list for production, see README."
+  default = [
+    "*.download.windowsupdate.com",
+    "*.microsoft.com",
+    "*.windowsupdate.com"
+  ]
+
+  validation {
+    condition     = length(var.windows_update_fqdns) > 0
+    error_message = "windows_update_fqdns must contain at least one FQDN."
+  }
+}
+
+variable "log_analytics_workspace_id" {
+  type        = string
+  description = "Resource ID of a Log Analytics workspace. When set, the module creates a diagnostic setting that sends all Azure Firewall resource logs to it (resource-specific tables). Default null: no diagnostic setting, the firewall filters but keeps no record of it."
+  default     = null
+}

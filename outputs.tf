@@ -22,3 +22,13 @@ output "route_table_id" {
   description = "The ID of the Forced Tunneling Route Table (includes the KMS/Azure AD bypasses)."
   value       = azurerm_route_table.spoke_udr.id
 }
+
+output "firewall_id" {
+  description = "The resource ID of the Azure Firewall."
+  value       = azurerm_firewall.fw.id
+}
+
+output "diagnostic_setting_id" {
+  description = "The ID of the firewall diagnostic setting, or null when log_analytics_workspace_id is not set."
+  value       = try(azurerm_monitor_diagnostic_setting.fw[0].id, null)
+}

@@ -31,12 +31,8 @@ resource "azurerm_firewall_policy_rule_collection_group" "app_rules" {
         type = "Http"
         port = 80
       }
-      source_ip_groups = [azurerm_ip_group.spokes.id]
-      destination_fqdns = [
-        "*.download.windowsupdate.com",
-        "*.microsoft.com",
-        "*.windowsupdate.com"
-      ]
+      source_ip_groups  = [azurerm_ip_group.spokes.id]
+      destination_fqdns = var.windows_update_fqdns
     }
   }
 }
